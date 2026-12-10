@@ -1,5 +1,6 @@
 import type { KaliTool, ToolCategory } from './types';
 
+// Lesbare deutsche beziehungsweise UI-nahe Bezeichnungen für die Kategorien.
 export const categoryLabels: Record<ToolCategory, string> = {
   reconnaissance: 'Reconnaissance',
   scanning: 'Scanning & Enumeration',
@@ -26,6 +27,7 @@ export const categoryIcons: Record<ToolCategory, string> = {
 
 export const kaliTools: KaliTool[] = [
   // ─── Reconnaissance ───────────────────────────────────────────────
+  // Diese Gruppe sammelt Informationen über Ziele, Dienste, Domains und öffentliche Quellen.
   {
     id: 'nmap-recon',
     name: 'Nmap',
@@ -33,7 +35,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Network mapper for host discovery and port scanning',
     icon: 'Radar',
     command: 'nmap',
-    estimatedRuntime: 8,
     params: [
       { id: 'target', label: 'Target (IP / CIDR / host)', type: 'text', placeholder: '192.168.1.0/24', required: true, hint: 'IP, range or hostname' },
       { id: 'scanType', label: 'Scan Type', type: 'select', default: '-sV', options: ['-sV (Service Detection)', '-sS (SYN Stealth)', '-sU (UDP)', '-A (Aggressive)', '-sn (Host Discovery)'] },
@@ -52,7 +53,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Run NSE vulnerability scripts against a target',
     icon: 'ShieldAlert',
     command: 'nmap',
-    estimatedRuntime: 12,
     params: [
       { id: 'target', label: 'Target', type: 'text', placeholder: '192.168.1.1', required: true },
       { id: 'script', label: 'Script Category', type: 'select', default: 'vuln', options: ['vuln', 'default', 'safe', 'intrusive', 'all'] },
@@ -68,7 +68,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Search Exploit-DB for known exploits',
     icon: 'Search',
     command: 'searchsploit',
-    estimatedRuntime: 3,
     params: [
       { id: 'query', label: 'Search Query', type: 'text', placeholder: 'apache 2.4', required: true },
     ],
@@ -80,7 +79,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Gather emails, subdomains and hosts from public sources',
     icon: 'Mail',
     command: 'theHarvester',
-    estimatedRuntime: 15,
     params: [
       { id: 'domain', label: 'Domain', type: 'text', placeholder: 'example.com', required: true },
       { id: 'source', label: 'Data Source', type: 'select', default: 'all', options: ['all', 'google', 'bing', 'linkedin', 'twitter'] },
@@ -93,7 +91,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Full-featured web reconnaissance framework',
     icon: 'Globe',
     command: 'recon-ng',
-    estimatedRuntime: 20,
     params: [
       { id: 'domain', label: 'Target Domain', type: 'text', placeholder: 'example.com', required: true },
       { id: 'module', label: 'Module', type: 'select', default: 'recon/domains-hosts/google_site_web', options: ['recon/domains-hosts/google_site_web', 'recon/hosts/gather/http/web', 'recon/domains-names/brute_suffix'] },
@@ -106,7 +103,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Enumerate DNS information and subdomains',
     icon: 'Network',
     command: 'dnsenum',
-    estimatedRuntime: 10,
     params: [
       { id: 'domain', label: 'Domain', type: 'text', placeholder: 'example.com', required: true },
     ],
@@ -118,7 +114,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Fast port scanner for the entire internet',
     icon: 'Zap',
     command: 'masscan',
-    estimatedRuntime: 5,
     params: [
       { id: 'target', label: 'Target (CIDR)', type: 'text', placeholder: '10.0.0.0/8', required: true },
       { id: 'ports', label: 'Ports', type: 'text', placeholder: '1-65535', default: '1-65535' },
@@ -127,6 +122,7 @@ export const kaliTools: KaliTool[] = [
   },
 
   // ─── Scanning & Enumeration ───────────────────────────────────────
+  // Diese Werkzeuge prüfen offene Dienste, Webinhalte und freigegebene Systeme genauer.
   {
     id: 'nikto',
     name: 'Nikto',
@@ -134,7 +130,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Web server scanner for dangerous files and outdated software',
     icon: 'ShieldX',
     command: 'nikto',
-    estimatedRuntime: 15,
     params: [
       { id: 'target', label: 'Target URL', type: 'text', placeholder: 'http://192.168.1.1', required: true },
       { id: 'port', label: 'Port', type: 'number', default: 80 },
@@ -150,7 +145,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Directory/file brute-forcing on web servers',
     icon: 'FolderSearch',
     command: 'gobuster',
-    estimatedRuntime: 10,
     params: [
       { id: 'url', label: 'Target URL', type: 'text', placeholder: 'http://192.168.1.1', required: true },
       { id: 'wordlist', label: 'Wordlist', type: 'select', default: '/usr/share/wordlists/dirb/common.txt', options: ['/usr/share/wordlists/dirb/common.txt', '/usr/share/wordlists/dirb/big.txt', '/usr/share/wordlists/seclists/Discovery/Web-Content/raft-medium-files.txt'] },
@@ -164,7 +158,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Enumerate information from Windows/Samba hosts',
     icon: 'Server',
     command: 'enum4linux',
-    estimatedRuntime: 12,
     params: [
       { id: 'target', label: 'Target IP', type: 'text', placeholder: '192.168.1.1', required: true },
     ],
@@ -176,7 +169,6 @@ export const kaliTools: KaliTool[] = [
     description: 'List and access SMB shares on a target',
     icon: 'HardDrive',
     command: 'smbclient',
-    estimatedRuntime: 5,
     params: [
       { id: 'target', label: 'Target', type: 'text', placeholder: '//192.168.1.1/', required: true },
       { id: 'action', label: 'Action', type: 'select', default: '-L', options: ['-L (List shares)', '--browse (Browse share)'] },
@@ -184,6 +176,7 @@ export const kaliTools: KaliTool[] = [
   },
 
   // ─── Exploitation ────────────────────────────────────────────────
+  // Diese Werkzeuge testen Schwachstellen aus und automatisieren Angriffe oder Anmeldeprüfungen.
   {
     id: 'metasploit',
     name: 'Metasploit',
@@ -191,7 +184,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Exploitation framework for vulnerabilities',
     icon: 'Sword',
     command: 'msfconsole',
-    estimatedRuntime: 25,
     params: [
       { id: 'module', label: 'Module', type: 'text', placeholder: 'exploit/multi/handler', required: true, hint: 'e.g. exploit/windows/smb/ms17_010_eternalblue' },
       { id: 'target', label: 'RHOST', type: 'text', placeholder: '192.168.1.1', required: true },
@@ -209,7 +201,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Automated SQL injection and database takeover',
     icon: 'Database',
     command: 'sqlmap',
-    estimatedRuntime: 18,
     params: [
       { id: 'url', label: 'Target URL', type: 'text', placeholder: 'http://192.168.1.1/page?id=1', required: true },
       { id: 'action', label: 'Action', type: 'select', default: '--dbs', options: ['--dbs (List databases)', '--tables (List tables)', '--dump (Dump data)', '--os-shell (OS Shell)'] },
@@ -224,7 +215,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Fast network logon cracker for multiple protocols',
     icon: 'Lock',
     command: 'hydra',
-    estimatedRuntime: 20,
     params: [
       { id: 'target', label: 'Target', type: 'text', placeholder: '192.168.1.1', required: true },
       { id: 'service', label: 'Service', type: 'select', default: 'ssh', options: ['ssh', 'ftp', 'http-post-form', 'rdp', 'smb', 'telnet', 'vnc'] },
@@ -238,6 +228,7 @@ export const kaliTools: KaliTool[] = [
   },
 
   // ─── Password Attacks ────────────────────────────────────────────
+  // Diese Werkzeuge knacken oder erzeugen Kennwörter und Wortlisten.
   {
     id: 'john',
     name: 'John the Ripper',
@@ -245,7 +236,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Password hash cracker supporting many algorithms',
     icon: 'KeyRound',
     command: 'john',
-    estimatedRuntime: 15,
     params: [
       { id: 'hashfile', label: 'Hash File', type: 'text', placeholder: '/path/to/hashes.txt', required: true },
       { id: 'wordlist', label: 'Wordlist', type: 'select', default: '/usr/share/wordlists/rockyou.txt', options: ['/usr/share/wordlists/rockyou.txt', '/usr/share/wordlists/fasttrack.txt', ''] },
@@ -259,7 +249,6 @@ export const kaliTools: KaliTool[] = [
     description: 'GPU-accelerated password recovery utility',
     icon: 'Cpu',
     command: 'hashcat',
-    estimatedRuntime: 20,
     params: [
       { id: 'hashfile', label: 'Hash File', type: 'text', placeholder: '/path/to/hashes.txt', required: true },
       { id: 'mode', label: 'Hash Mode', type: 'select', default: '0 (MD5)', options: ['0 (MD5)', '100 (SHA1)', '1400 (SHA256)', '1000 (NTLM)', '1800 (sha512crypt)'] },
@@ -274,7 +263,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Generate and prepare custom wordlists',
     icon: 'List',
     command: 'crunch',
-    estimatedRuntime: 5,
     params: [
       { id: 'minLen', label: 'Min Length', type: 'number', default: 6 },
       { id: 'maxLen', label: 'Max Length', type: 'number', default: 8 },
@@ -283,6 +271,7 @@ export const kaliTools: KaliTool[] = [
   },
 
   // ─── Wireless Attacks ────────────────────────────────────────────
+  // Diese Werkzeuge benötigen je nach Funktionsweise WLAN-Monitor-Modus und eine passende Schnittstelle.
   {
     id: 'airmon-ng',
     name: 'Airmon-ng',
@@ -290,7 +279,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Enable monitor mode on wireless interfaces',
     icon: 'Wifi',
     command: 'airmon-ng',
-    estimatedRuntime: 4,
     requiresMonitor: false,
     params: [
       { id: 'interface', label: 'Interface', type: 'text', placeholder: 'wlan0', required: true },
@@ -304,7 +292,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Capture WiFi packets and discover networks',
     icon: 'Radio',
     command: 'airodump-ng',
-    estimatedRuntime: 15,
     requiresMonitor: true,
     params: [
       { id: 'interface', label: 'Monitor Interface', type: 'text', placeholder: 'wlan0mon', required: true },
@@ -321,15 +308,14 @@ export const kaliTools: KaliTool[] = [
     id: 'aireplay-ng',
     name: 'Aireplay-ng',
     category: 'wireless',
-    description: 'Inject packets (deauth, fake auth, etc.)',
+    description: 'Inject packets (deauth, authentication, etc.)',
     icon: 'Send',
     command: 'aireplay-ng',
-    estimatedRuntime: 8,
     requiresMonitor: true,
     params: [
       { id: 'interface', label: 'Monitor Interface', type: 'text', placeholder: 'wlan0mon', required: true },
       { id: 'bssid', label: 'BSSID (AP MAC)', type: 'text', placeholder: '00:11:22:33:44:55', required: true },
-      { id: 'channel', label: 'Channel', type: 'number', placeholder: 6, required: true },
+      { id: 'channel', label: 'Channel', type: 'number', placeholder: '6', required: true },
       { id: 'count', label: 'Deauth Count', type: 'number', default: 5 },
     ],
     followUps: [
@@ -343,7 +329,6 @@ export const kaliTools: KaliTool[] = [
     description: 'WEP/WPA/WPA2 key cracker',
     icon: 'Unlock',
     command: 'aircrack-ng',
-    estimatedRuntime: 10,
     params: [
       { id: 'captureFile', label: 'Capture File', type: 'text', placeholder: '/root/captures/cap-01.cap', required: true },
       { id: 'wordlist', label: 'Wordlist', type: 'select', default: '/usr/share/wordlists/rockyou.txt', options: ['/usr/share/wordlists/rockyou.txt', '/usr/share/wordlists/fasttrack.txt'] },
@@ -356,7 +341,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Automated wireless attack suite',
     icon: 'Wifi',
     command: 'wifite',
-    estimatedRuntime: 30,
     requiresMonitor: true,
     params: [
       { id: 'interface', label: 'Interface', type: 'text', placeholder: 'wlan0', required: true },
@@ -365,6 +349,7 @@ export const kaliTools: KaliTool[] = [
   },
 
   // ─── Sniffing & Spoofing ─────────────────────────────────────────
+  // Diese Werkzeuge erfassen, analysieren oder lenken Netzwerkverkehr.
   {
     id: 'wireshark-cli',
     name: 'Tshark (Wireshark CLI)',
@@ -372,7 +357,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Capture and analyze network traffic from CLI',
     icon: 'Activity',
     command: 'tshark',
-    estimatedRuntime: 15,
     params: [
       { id: 'interface', label: 'Interface', type: 'text', placeholder: 'eth0', required: true },
       { id: 'duration', label: 'Duration (sec)', type: 'number', default: 30 },
@@ -386,7 +370,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Command-line packet analyzer',
     icon: 'Waves',
     command: 'tcpdump',
-    estimatedRuntime: 10,
     params: [
       { id: 'interface', label: 'Interface', type: 'text', placeholder: 'eth0', required: true },
       { id: 'count', label: 'Packet Count', type: 'number', default: 100 },
@@ -400,7 +383,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Man-in-the-middle ARP spoofing and sniffing',
     icon: 'Shuffle',
     command: 'ettercap',
-    estimatedRuntime: 20,
     params: [
       { id: 'target1', label: 'Target 1', type: 'text', placeholder: '192.168.1.1', required: true },
       { id: 'target2', label: 'Target 2', type: 'text', placeholder: '192.168.1.100' },
@@ -414,7 +396,6 @@ export const kaliTools: KaliTool[] = [
     description: 'LLMNR/NBT-NS/MDNS poisoner for credential capture',
     icon: 'Radio',
     command: 'responder',
-    estimatedRuntime: 30,
     params: [
       { id: 'interface', label: 'Interface', type: 'text', placeholder: 'eth0', required: true },
       { id: 'analyze', label: 'Analyze mode only', type: 'boolean', default: false },
@@ -422,6 +403,7 @@ export const kaliTools: KaliTool[] = [
   },
 
   // ─── Post Exploitation ──────────────────────────────────────────
+  // Diese Werkzeuge werden nach einem erfolgreichen Zugriff für weitere Untersuchungen verwendet.
   {
     id: 'mimikatz',
     name: 'Mimikatz',
@@ -429,7 +411,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Extract credentials from Windows memory',
     icon: 'Eye',
     command: 'mimikatz',
-    estimatedRuntime: 10,
     params: [
       { id: 'action', label: 'Action', type: 'select', default: 'sekurlsa::logonpasswords', options: ['sekurlsa::logonpasswords', 'lsadump::sam', 'lsadump::dcsync', 'privilege::debug'] },
     ],
@@ -441,7 +422,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Connect to a target via SSH',
     icon: 'Terminal',
     command: 'ssh',
-    estimatedRuntime: 3,
     params: [
       { id: 'user', label: 'Username', type: 'text', placeholder: 'root', required: true },
       { id: 'host', label: 'Host', type: 'text', placeholder: '192.168.1.1', required: true },
@@ -456,13 +436,13 @@ export const kaliTools: KaliTool[] = [
     description: 'Enumerate and mount NFS exports',
     icon: 'HardDrive',
     command: 'showmount',
-    estimatedRuntime: 5,
     params: [
       { id: 'target', label: 'Target IP', type: 'text', placeholder: '192.168.1.1', required: true },
     ],
   },
 
   // ─── Forensics ───────────────────────────────────────────────────
+  // Diese Werkzeuge untersuchen Speicherabbilder, Firmware, Datenträger und Binärdateien.
   {
     id: ' volatility',
     name: 'Volatility',
@@ -470,7 +450,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Memory forensics framework',
     icon: 'MemoryStick',
     command: 'volatility',
-    estimatedRuntime: 15,
     params: [
       { id: 'dumpFile', label: 'Memory Dump', type: 'text', placeholder: '/path/to/dump.raw', required: true },
       { id: 'profile', label: 'Profile', type: 'select', default: 'auto', options: ['auto', 'Win10x64', 'Win7SP1x64', 'LinuxUbuntu-4.15.0-20-generic-x64'] },
@@ -484,7 +463,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Analyze and extract firmware images',
     icon: 'PackageSearch',
     command: 'binwalk',
-    estimatedRuntime: 8,
     params: [
       { id: 'file', label: 'File', type: 'text', placeholder: '/path/to/firmware.bin', required: true },
       { id: 'extract', label: 'Extract contents', type: 'boolean', default: true },
@@ -497,7 +475,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Recover files from disk images',
     icon: 'FileSearch',
     command: 'foremost',
-    estimatedRuntime: 12,
     params: [
       { id: 'input', label: 'Input File', type: 'text', placeholder: '/path/to/image.dd', required: true },
       { id: 'types', label: 'File Types', type: 'text', placeholder: 'jpeg,pdf,zip,doc', default: 'all' },
@@ -510,7 +487,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Extract readable strings from binary files',
     icon: 'Type',
     command: 'strings',
-    estimatedRuntime: 3,
     params: [
       { id: 'file', label: 'File', type: 'text', placeholder: '/path/to/file', required: true },
       { id: 'minLen', label: 'Min String Length', type: 'number', default: 4 },
@@ -518,6 +494,7 @@ export const kaliTools: KaliTool[] = [
   },
 
   // ─── Reporting ───────────────────────────────────────────────────
+  // Diese Werkzeuge erstellen Berichte oder organisieren aufgezeichnete Dateien.
   {
     id: 'save-report',
     name: 'Save Report',
@@ -525,7 +502,6 @@ export const kaliTools: KaliTool[] = [
     description: 'Compile all session results into an HTML report',
     icon: 'FileText',
     command: 'report-generator',
-    estimatedRuntime: 3,
     params: [
       { id: 'format', label: 'Format', type: 'select', default: 'html', options: ['html', 'json', 'txt', 'pdf'] },
       { id: 'includeOutput', label: 'Include raw output', type: 'boolean', default: true },
@@ -538,14 +514,19 @@ export const kaliTools: KaliTool[] = [
     description: 'Export and organize all capture files',
     icon: 'Download',
     command: 'export',
-    estimatedRuntime: 3,
     params: [
       { id: 'format', label: 'Format', type: 'select', default: 'pcap', options: ['pcap', 'csv', 'json'] },
     ],
   },
 ];
 
+/**
+ * Liefert alle Werkzeuge einer bestimmten Kategorie.
+ */
 export const toolsByCategory = (cat: ToolCategory) =>
   kaliTools.filter((t) => t.category === cat);
 
+/**
+ * Sucht anhand der technischen Tool-ID die passende Werkzeugdefinition.
+ */
 export const getTool = (id: string) => kaliTools.find((t) => t.id === id);

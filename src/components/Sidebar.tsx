@@ -7,9 +7,14 @@ interface SidebarProps {
   setActiveCategory: (c: ToolCategory | 'all') => void;
 }
 
+/**
+ * Rendert die Kategorie-Navigation und zeigt je Kategorie die Anzahl der Werkzeuge.
+ */
 export function Sidebar({ activeCategory, setActiveCategory }: SidebarProps) {
+  // Kategorie-Schlüssel werden aus der Objektdefinition abgeleitet.
   const categories = Object.keys(categoryLabels) as ToolCategory[];
 
+  // Summe aller Werkzeuge wird für die Schaltfläche "All Tools" verwendet.
   const allCount = categories.reduce((sum, c) => sum + toolsByCategory(c).length, 0);
 
   return (

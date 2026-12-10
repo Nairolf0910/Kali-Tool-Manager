@@ -1,5 +1,5 @@
 import * as LucideIcons from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { kaliTools, categoryLabels } from '@/kaliTools';
 import type { ToolCategory, KaliTool, ToolParam } from '@/types';
 import { useSession } from '@/session';
@@ -13,19 +13,25 @@ interface ToolListProps {
   prefillParams?: Record<string, string | boolean | number> | null;
 }
 
+/**
+ * Filtert die Werkzeugliste, verwaltet die Auswahl und öffnet das Konfigurationsformular.
+ */
 export function ToolList({ activeCategory, onExecute, running, prefillTool, prefillParams }: ToolListProps) {
   const { networkMode } = useSession();
+  // Werkzeug, dessen Konfiguration gerade angezeigt wird.
   const [selectedTool, setSelectedTool] = useState<KaliTool | null>(null);
+  // Freitextfilter für Werkzeugname und Beschreibung.
   const [search, setSearch] = useState('');
 
-  // Handle follow-up tool selection
-  useMemo(() => {
+  // Öffnet Werkzeuge, die über eine Folgeaktion oder die Kopfleiste angefordert wurden.
+  useEffect(() => {
     if (prefillTool) {
       setSelectedTool(prefillTool);
     }
-  }, [prefillTool]);
+  }, [prefillTool, prefillParams]);
 
   const filtered = useMemo(() => {
+    // Kategorieauswahl begrenzt die Liste, "all" behält alle Werkzeuge.
     let list = activeCategory === 'all'
       ? kaliTools
       : kaliTools.filter((t) => t.category === activeCategory);
@@ -42,6 +48,7 @@ export function ToolList({ activeCategory, onExecute, running, prefillTool, pref
   }, [activeCategory, search]);
 
   const grouped = useMemo(() => {
+    // Bei "All Tools" werden die gefilterten Einträge nach Kategorien gruppiert.
     const map = new Map<ToolCategory, KaliTool[]>();
     for (const t of filtered) {
       if (!map.has(t.category)) map.set(t.category, []);
@@ -96,7 +103,7 @@ export function ToolList({ activeCategory, onExecute, running, prefillTool, pref
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
               {tools.map((tool) => {
-                const IconComp = (LucideIcons as Record<string, React.ComponentType<{ className?: string }>>)[
+                const IconComp = (LucideIcons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[
                   tool.icon
                 ] || LucideIcons.Terminal;
                 const needsMonitor = tool.requiresMonitor && networkMode !== 'monitor';

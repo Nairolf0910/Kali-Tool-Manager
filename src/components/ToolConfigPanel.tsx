@@ -12,6 +12,10 @@ interface ToolConfigPanelProps {
   prefillParams?: Record<string, string | boolean | number>;
 }
 
+/**
+ * Baut für ein ausgewähltes Werkzeug ein Formular auf und zeigt eine Vorschau
+ * des daraus entstehenden Shell-Befehls.
+ */
 export function ToolConfigPanel({
   tool,
   onBack,
@@ -20,10 +24,12 @@ export function ToolConfigPanel({
   prefillParams,
 }: ToolConfigPanelProps) {
   const { savePath, password } = useSession();
+  // Sammelobjekt für alle Eingaben des aktuell ausgewählten Werkzeugs.
   const [values, setValues] = useState<Record<string, string | boolean | number>>({});
 
   // initialize defaults
   useEffect(() => {
+    // Bei Werkzeugwechsel werden Standardwerte, Folgewerte oder neutrale Leereinträge gesetzt.
     const init: Record<string, string | boolean | number> = {};
     for (const p of tool.params) {
       if (prefillParams && prefillParams[p.id] !== undefined) {
@@ -38,10 +44,12 @@ export function ToolConfigPanel({
     setValues(init);
   }, [tool, prefillParams]);
 
+  // Aktualisiert genau einen Formularwert, ohne die anderen Werte zu verlieren.
   const setVal = (id: string, val: string | boolean | number) => {
     setValues((prev) => ({ ...prev, [id]: val }));
   };
 
+  // Prüft, ob irgendein Pflichtparameter leer, undefined oder null ist.
   const requiredMissing = tool.params
     .filter((p) => p.required)
     .some((p) => {
@@ -49,8 +57,10 @@ export function ToolConfigPanel({
       return v === '' || v === undefined || v === null;
     });
 
+  // Vorschau ersetzt das echte Passwort nur visuell durch Maskierungssymbole.
   const command = buildCommand(tool, values, savePath).replace('$PASSWORD', '••••••••');
 
+  // Unbekannte Icon-Namen fallen auf das Terminal-Symbol zurück.
   const IconComp = (LucideIcons as Record<string, React.ComponentType<{ className?: string }>>)[
     tool.icon
   ] || LucideIcons.Terminal;
@@ -107,7 +117,7 @@ export function ToolConfigPanel({
             </div>
           </div>
           <p className="text-zinc-600 text-xs mt-2">
-            The sudo password is injected automatically. Estimated runtime: ~{tool.estimatedRuntime || 10}s
+            The sudo password is injected automatically.
           </p>
         </div>
 
@@ -169,6 +179,9 @@ export function ToolConfigPanel({
   );
 }
 
+/**
+ * Rendert Eingabe, Auswahl, Zahl oder Umschalter passend zum ToolParam-Typ.
+ */
 function ParamInput({
   param,
   value,

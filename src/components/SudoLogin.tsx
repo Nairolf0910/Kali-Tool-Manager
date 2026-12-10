@@ -2,13 +2,21 @@ import { useState } from 'react';
 import { Shield, Lock, Eye, EyeOff, Terminal, AlertCircle } from 'lucide-react';
 import { useSession } from '@/session';
 
+/**
+ * Login-Oberfläche, die das Sudo-Passwort über das Backend prüft.
+ */
 export function SudoLogin() {
   const { setPassword, setAuthenticated } = useSession();
+  // Eingabewert des Passwortfeldes.
   const [input, setInput] = useState('');
+  // Umschalter für Klartextanzeige des Passworts.
   const [show, setShow] = useState(false);
+  // Benutzerorientierte Fehlermeldung aus Prüfung oder Backend.
   const [error, setError] = useState('');
+  // Verhindert mehrere gleichzeitige Prüfungen und deaktiviert Eingaben.
   const [verifying, setVerifying] = useState(false);
 
+  // Verhindert ein Neuladen der Seite und prüft das eingegebene Passwort.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim()) {

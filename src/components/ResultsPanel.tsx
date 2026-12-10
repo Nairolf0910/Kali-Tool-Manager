@@ -8,14 +8,19 @@ interface ResultsPanelProps {
   onFollowUp: (tool: KaliTool, prefillParams: Record<string, string | boolean | number>) => void;
   onClear: () => void;
   runningToolId: string | null;
-  progress: number;
 }
 
-export function ResultsPanel({ results, onFollowUp, onClear, runningToolId, progress }: ResultsPanelProps) {
+/**
+ * Zeigt laufende Ausführung, Ergebnisliste, Terminalausgaben und Folgeaktionen.
+ */
+export function ResultsPanel({ results, onFollowUp, onClear, runningToolId }: ResultsPanelProps) {
+  // ID des geöffneten Ergebnisblocks; null bedeutet, dass alle Details eingeklappt sind.
   const [expanded, setExpanded] = useState<string | null>(null);
+  // Referenz auf den Terminalbereich, damit er bei Änderungen ans Ende springen kann.
   const terminalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Nur bei geöffneten Details wird zum neuesten Terminaltext gescrollt.
     if (expanded && terminalRef.current) {
       terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
     }
@@ -43,7 +48,7 @@ export function ResultsPanel({ results, onFollowUp, onClear, runningToolId, prog
 
       {/* running indicator */}
       {runningToolId && (
-        <RunningIndicator toolId={runningToolId} progress={progress} />
+        <RunningIndicator toolId={runningToolId} />
       )}
 
       {/* results list */}
@@ -58,7 +63,9 @@ export function ResultsPanel({ results, onFollowUp, onClear, runningToolId, prog
 
         <div className="divide-y divide-zinc-800/50">
           {results.map((result) => {
+            // Prüft, ob das aktuelle Ergebnis aufgeklappt ist.
             const isOpen = expanded === result.id;
+            // Werkzeugdefinition liefert Icon und mögliche Folgeaktionen.
             const tool = getTool(result.toolId);
             const IconComp = tool
               ? (LucideIcons as Record<string, React.ComponentType<{ className?: string }>>)[tool.icon] || LucideIcons.Terminal
@@ -164,7 +171,7 @@ export function ResultsPanel({ results, onFollowUp, onClear, runningToolId, prog
                             const fuTool = getTool(fu.toolId);
                             if (!fuTool) return null;
 
-                            // build prefill params from result
+                            // Baut vorausgefüllte Werte aus den vom Backend geparsten Zielen.
                             const prefill: Record<string, string | boolean | number> = {};
                             if (result.parsedTargets && result.parsedTargets.length > 0) {
                               // try to map the first parsed target to the tool's first text param
@@ -216,7 +223,11 @@ export function ResultsPanel({ results, onFollowUp, onClear, runningToolId, prog
   );
 }
 
-function RunningIndicator({ toolId, progress }: { toolId: string; progress: number }) {
+/**
+ * Zeigt das Symbol und den Namen des laufenden Werkzeugs.
+ */
+function RunningIndicator({ toolId }: { toolId: string }) {
+  // Ermittelt Werkzeugname und Icon für den laufenden Ausführungsblock.
   const tool = getTool(toolId);
   const IconComp = tool
     ? (LucideIcons as Record<string, React.ComponentType<{ className?: string }>>)[tool.icon] || LucideIcons.Terminal
@@ -232,12 +243,6 @@ function RunningIndicator({ toolId, progress }: { toolId: string; progress: numb
           <p className="text-zinc-200 font-semibold text-sm">{tool?.name || 'Running...'}</p>
           <p className="text-emerald-400 text-xs">Executing in terminal...</p>
         </div>
-      </div>
-      <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-        <div
-          className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300"
-          style={{ width: `${progress}%` }}
-        />
       </div>
     </div>
   );

@@ -1,20 +1,30 @@
 import { useState } from 'react';
 import { Shield, Wifi, Radio, FolderOpen, LogOut, Power, Cpu } from 'lucide-react';
 import { useSession } from '@/session';
+import type { NetworkMode } from '@/types';
 
-export function Header() {
+interface HeaderProps {
+  onNetworkModeChange: (mode: NetworkMode) => void;
+}
+
+/**
+ * Zeigt Logo, Netzwerkmodus, Speicherpfad und Sitzungsaktionen in der Kopfleiste.
+ */
+export function Header({ onNetworkModeChange }: HeaderProps) {
   const {
     networkMode,
-    setNetworkMode,
     monitorInterface,
     savePath,
     setSavePath,
     logout,
   } = useSession();
 
+  // Steuert, ob der Pfad als Textfeld oder als normale Schaltfläche erscheint.
   const [pathEdit, setPathEdit] = useState(false);
+  // Enthält die Eingabe, solange der Benutzer den Speicherpfad bearbeitet.
   const [pathInput, setPathInput] = useState(savePath);
 
+  // Speichert einen neuen Ausgabeordner oder setzt den Standardordner ein.
   const handlePathSave = () => {
     setSavePath(pathInput.trim() || '/root/kali-ui-exports');
     setPathEdit(false);
@@ -39,7 +49,7 @@ export function Header() {
       <div className="hidden md:flex items-center gap-4">
         <div className="flex items-center gap-1 bg-zinc-800/60 border border-zinc-700/50 rounded-xl p-1">
           <button
-            onClick={() => setNetworkMode('normal')}
+            onClick={() => onNetworkModeChange('normal')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
               !isMonitor
                 ? 'bg-zinc-700 text-white shadow-sm'
@@ -50,7 +60,7 @@ export function Header() {
             Normal
           </button>
           <button
-            onClick={() => setNetworkMode('monitor')}
+            onClick={() => onNetworkModeChange('monitor')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
               isMonitor
                 ? 'bg-amber-500/90 text-white shadow-sm shadow-amber-500/20'
@@ -66,7 +76,7 @@ export function Header() {
         {isMonitor && (
           <div className="flex items-center gap-2 text-amber-400 text-sm bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-1.5 animate-pulse">
             <Cpu className="w-4 h-4" />
-            <span className="font-mono">{monitorInterface || 'wlan0mon'}</span>
+            <span className="font-mono">{monitorInterface || 'Monitor mode active'}</span>
           </div>
         )}
       </div>
